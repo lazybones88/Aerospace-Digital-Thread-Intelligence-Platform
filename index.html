@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aerospace Digital Thread Intelligence Platform</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="rail" aria-label="Platform navigation">
+        <div>
+          <p class="eyebrow">Digital Thread</p>
+          <h1>Aerospace Intelligence Console</h1>
+        </div>
+        <nav>
+          <a href="#query">Query</a>
+          <a href="#graph">Graph</a>
+          <a href="#documents">Documents</a>
+          <a href="#risks">Risks</a>
+        </nav>
+      </aside>
+
+      <section class="workspace">
+        <header class="status-strip" aria-label="Operational status">
+          <div>
+            <span class="label">Fleet Objects</span>
+            <strong id="fleetCount">0</strong>
+          </div>
+          <div>
+            <span class="label">Open Risks</span>
+            <strong id="riskCount">0</strong>
+          </div>
+          <div>
+            <span class="label">Documents</span>
+            <strong id="docCount">0</strong>
+          </div>
+          <div>
+            <span class="label">Graph Links</span>
+            <strong id="linkCount">0</strong>
+          </div>
+        </header>
+
+        <section id="query" class="panel query-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Natural-language reasoning</p>
+              <h2>Ask the lifecycle graph</h2>
+            </div>
+            <select id="exampleSelect" aria-label="Example query"></select>
+          </div>
+          <div class="query-row">
+            <input id="queryInput" type="text" aria-label="Query input">
+            <button id="runQuery" type="button">Run</button>
+          </div>
+          <div id="answer" class="answer" aria-live="polite"></div>
+        </section>
+
+        <section id="graph" class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Knowledge graph</p>
+              <h2>Connected lifecycle entities</h2>
+            </div>
+          </div>
+          <div id="graphCanvas" class="graph-canvas" aria-label="Knowledge graph visualization"></div>
+        </section>
+
+        <section id="documents" class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Public synthetic corpus</p>
+              <h2>Test documents and extracted entities</h2>
+            </div>
+            <a class="text-link" href="docs/PUBLIC_TEST_DOCUMENTS.md">Open test document notes</a>
+          </div>
+          <div id="documentsGrid" class="documents-grid"></div>
+        </section>
+
+        <section id="risks" class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Predictive lifecycle intelligence</p>
+              <h2>Risk signals</h2>
+            </div>
+          </div>
+          <div id="riskGrid" class="risk-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

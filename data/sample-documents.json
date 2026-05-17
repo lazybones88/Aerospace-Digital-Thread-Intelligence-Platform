@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "aircraft": [
+      { "id": "ADT-1047", "status": "Grounded" },
+      { "id": "ADT-1052", "status": "Inspection Required" },
+      { "id": "ADT-1061", "status": "In Service" }
+    ],
+    "components": [
+      { "id": "LG-BR-442", "name": "Landing Gear Brace" },
+      { "id": "HYD-ACT-19", "name": "Hydraulic Actuator" },
+      { "id": "NAC-VIB-3", "name": "Nacelle Vibration Sensor" }
+    ],
+    "suppliers": [
+      { "id": "HVA-77-B", "name": "HydraValve Batch 77-B" },
+      { "id": "SC-90014", "name": "Supplier Certificate 90014" }
+    ],
+    "software": [
+      { "id": "FC-22.8", "name": "Flight Control Build 22.8" },
+      { "id": "EC-25-184", "name": "Landing Gear Tolerance Change" }
+    ]
+  },
+  "relationships": [
+    { "from": "ADT-1047", "to": "HYD-ACT-19", "type": "contains" },
+    { "from": "HYD-ACT-19", "to": "HVA-77-B", "type": "built-from-batch" },
+    { "from": "ADT-1052", "to": "FC-22.8", "type": "runs-software" },
+    { "from": "FC-22.8", "to": "NAC-VIB-3", "type": "correlated-with" },
+    { "from": "EC-25-184", "to": "LG-BR-442", "type": "impacts" },
+    { "from": "EC-25-184", "to": "SC-90014", "type": "requires-review" }
+  ],
+  "documents": [
+    {
+      "id": "supplier-quality-alert",
+      "title": "Supplier Quality Alert SQA-2025-118",
+      "summary": "Hydraulic actuator seal variance detected in supplier batch HVA-77-B. Inspection required before affected aircraft return to service.",
+      "entities": ["HYD-ACT-19", "HVA-77-B", "ADT-1047"]
+    },
+    {
+      "id": "vibration-trend-note",
+      "title": "Fleet Vibration Trend Note FVTN-2025-041",
+      "summary": "Elevated nacelle vibration events observed on aircraft produced after Q3 2025 and running flight control build FC-22.8.",
+      "entities": ["FC-22.8", "NAC-VIB-3", "ADT-1052"]
+    },
+    {
+      "id": "engineering-change",
+      "title": "Engineering Change EC-25-184",
+      "summary": "Landing gear brace tolerance adjustment impacts manufacturing instruction MWI-LG-19, supplier certificate SC-90014, and inspection task MIT-32-08.",
+      "entities": ["EC-25-184", "LG-BR-442", "SC-90014"]
+    }
+  ],
+  "risks": [
+    {
+      "name": "Hydraulic Return-to-Service Exposure",
+      "severity": "High",
+      "owner": "Maintenance",
+      "description": "Grounded aircraft ADT-1047 contains hydraulic actuator HYD-ACT-19 from flagged supplier batch HVA-77-B."
+    },
+    {
+      "name": "Software-Vibration Correlation",
+      "severity": "Medium",
+      "owner": "Engineering",
+      "description": "Flight control build FC-22.8 appears in the same evidence chain as increased nacelle vibration events."
+    },
+    {
+      "name": "Certification Evidence Refresh",
+      "severity": "Low",
+      "owner": "Certification",
+      "description": "Landing gear tolerance change EC-25-184 requires supplier certificate and maintenance inspection evidence review."
+    }
+  ]
+}

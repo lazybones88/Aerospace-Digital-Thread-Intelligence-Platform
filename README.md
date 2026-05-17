@@ -84,7 +84,54 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for a phased implementation path.
 
 ## Repository Status
 
-This repository currently contains the product and architecture foundation. Implementation can proceed as a modular platform with independent services for ingestion, graph modeling, AI reasoning, telemetry processing, security, and user-facing command interfaces.
+This repository currently contains the product and architecture foundation plus a lightweight local prototype that demonstrates the core idea with public synthetic test data.
+
+## Local Demo
+
+Run the prototype locally:
+
+```bash
+npm start
+```
+
+Then open:
+
+```text
+http://localhost:3000
+```
+
+If port `3000` is already in use, run it on another port:
+
+```bash
+PORT=4173 npm start
+```
+
+Then open:
+
+```text
+http://localhost:4173
+```
+
+The demo includes:
+
+- A command-console style interface.
+- Synthetic aerospace lifecycle documents.
+- Extracted entities for aircraft, components, suppliers, software, and engineering changes.
+- Graph-style lifecycle relationships.
+- Example natural-language operational questions.
+- Risk cards that show how connected evidence can become lifecycle intelligence.
+
+No external dependencies are required beyond Node.js.
+
+## Public Test Documents
+
+The public synthetic test corpus is stored in [data/sample-documents.json](data/sample-documents.json), with explanatory notes in [docs/PUBLIC_TEST_DOCUMENTS.md](docs/PUBLIC_TEST_DOCUMENTS.md).
+
+The included scenarios cover:
+
+- Supplier quality issues tied to hydraulic actuator risk.
+- Software revisions correlated with vibration events after Q3 2025.
+- Landing gear tolerance changes affecting manufacturing, supplier certification, maintenance, and compliance evidence.
 
 ## Guiding Principle
 
