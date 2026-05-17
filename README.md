@@ -123,6 +123,8 @@ The demo includes:
 
 No external dependencies are required beyond Node.js.
 
+For a simple non-technical walkthrough, see [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md).
+
 ## Public Test Documents
 
 The public synthetic test corpus is stored in [data/sample-documents.json](data/sample-documents.json), with explanatory notes in [docs/PUBLIC_TEST_DOCUMENTS.md](docs/PUBLIC_TEST_DOCUMENTS.md).
